@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test d'orientation - Métiers sans études longues</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+        button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        #results {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 5px;
+        }
+        .result-item {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test d'orientation : Découvrez vos métiers idéaux !</h1>
+        <p>Répondez à chaque question en cochant la réponse qui vous correspond le mieux.</p>
+
+        <form id="quizForm">
+            <!-- Question 1 -->
+            <div class="question">
+                <p><strong>1. Quel environnement de travail préférez-vous ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="logistique_proprete"> Travailler en équipe dans un entrepôt ou un magasin.</label>
+                    <label><input type="radio" name="q1" value="commerce_accueil_sante_animation"> Être en contact avec le public (clients, visiteurs, patients).</label>
+                    <label><input type="radio" name="q1" value="artisanat_automobile_numerique"> Travailler seul(e) ou en petit groupe sur des tâches techniques.</label>
+                    <label><input type="radio" name="q1" value="logistique_securite_environnement"> Être en déplacement ou travailler en extérieur.</label>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question">
+                <p><strong>2. Quelle activité vous motive le plus ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="logistique_proprete"> Organiser, ranger, gérer des stocks ou des commandes.</label>
+                    <label><input type="radio" name="q2" value="commerce_accueil"> Conseiller, vendre ou négocier avec des clients.</label>
+                    <label><input type="radio" name="q2" value="artisanat_automobile_numerique"> Réparer, construire ou entretenir des objets/équipements.</label>
+                    <label><input type="radio" name="q2" value="sante_animation"> Aider, soigner ou accompagner des personnes.</label>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question">
+                <p><strong>3. Quel est votre point fort ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="logistique_securite_proprete"> La rigueur et l’organisation.</label>
+                    <label><input type="radio" name="q3" value="commerce_accueil_animation"> Le relationnel et la communication.</label>
+                    <label><input type="radio" name="q3" value="artisanat_restauration_automobile"> La créativité ou la dextérité manuelle.</label>
+                    <label><input type="radio" name="q3" value="sante_formation"> La patience et l’écoute.</label>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question">
+                <p><strong>4. Quel type de formation vous attire ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="securite_proprete_environnement"> Une formation courte (moins de 6 mois) pour un métier concret.</label>
+                    <label><input type="radio" name="q4" value="artisanat_restauration_automobile_numerique"> Une formation avec un diplôme reconnu (CAP, titre professionnel).</label>
+                    <label><input type="radio" name="q4" value="logistique_commerce_sante"> Une formation qui alterne théorie et pratique en entreprise.</label>
+                    <label><input type="radio" name="q4" value="logistique_accueil_animation"> Une formation qui permet de travailler rapidement.</label>
+                </div>
+            </div>
+
+            <!-- Question 5 -->
+            <div class="question">
+                <p><strong>5. Dans quel secteur aimeriez-vous évoluer ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="logistique_automobile"> Le transport, la logistique ou l’industrie.</label>
+                    <label><input type="radio" name="q5" value="commerce_accueil"> Le commerce, la vente ou l’accueil.</label>
+                    <label><input type="radio" name="q5" value="artisanat_automobile_numerique"> L’artisanat, le bâtiment ou la mécanique.</label>
+                    <label><input type="radio" name="q5" value="sante_animation"> La santé, le social ou l’animation.</label>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="question">
+                <p><strong>6. Quel est votre rapport au stress ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="securite_sante_logistique"> Je gère bien le stress et les imprévus.</label>
+                    <label><input type="radio" name="q6" value="proprete_accueil_environnement"> Je préfère un rythme de travail régulier.</label>
+                    <label><input type="radio" name="q6" value="commerce_restauration_animation"> J’aime les défis et les situations dynamiques.</label>
+                    <label><input type="radio" name="q6" value="formation_numerique_securite"> Je suis à l’aise avec les responsabilités.</label>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="question">
+                <p><strong>7. Quel type de mission vous plaît le plus ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="logistique_automobile"> Conduire un véhicule ou manipuler des engins.</label>
+                    <label><input type="radio" name="q7" value="accueil_commerce_sante"> Accueillir, informer ou orienter des personnes.</label>
+                    <label><input type="radio" name="q7" value="artisanat_automobile_numerique"> Fabriquer, réparer ou installer des équipements.</label>
+                    <label><input type="radio" name="q7" value="securite_environnement"> Surveiller, sécuriser ou contrôler un environnement.</label>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="question">
+                <p><strong>8. Quel est votre rapport aux horaires ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="logistique_securite_sante_restauration"> J’accepte les horaires décalés (nuit, week-end).</label>
+                    <label><input type="radio" name="q8" value="accueil_proprete_environnement_formation"> Je préfère des horaires fixes en journée.</label>
+                    <label><input type="radio" name="q8" value="commerce_animation_numerique"> Je suis flexible et m’adapte facilement.</label>
+                    <label><input type="radio" name="q8" value="logistique_restauration_automobile"> J’aime les horaires variables et dynamiques.</label>
+                </div>
+            </div>
+
+            <!-- Question 9 -->
+            <div class="question">
+                <p><strong>9. Quel est votre objectif professionnel ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="logistique_proprete_environnement_restauration"> Travailler rapidement après ma formation.</label>
+                    <label><input type="radio" name="q9" value="commerce_securite_formation_numerique"> Évoluer vers un poste à responsabilités.</label>
+                    <label><input type="radio" name="q9" value="animation_sante_accueil"> Changer de secteur si nécessaire.</label>
+                    <label><input type="radio" name="q9" value="sante_environnement_artisanat"> Travailler dans un domaine qui a du sens pour moi.</label>
+                </div>
+            </div>
+
+            <!-- Question 10 -->
+            <div class="question">
+                <p><strong>10. Quel est votre rapport au travail d’équipe ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="securite_proprete_environnement_numerique"> Je préfère travailler en autonomie.</label>
+                    <label><input type="radio" name="q10" value="commerce_accueil_restauration_animation"> J’aime collaborer avec d’autres personnes.</label>
+                    <label><input type="radio" name="q10" value="formation_logistique_sante"> Je suis à l’aise pour encadrer ou former des collègues.</label>
+                    <label><input type="radio" name="q10" value="artisanat_automobile_commerce"> Je m’adapte aux deux situations.</label>
+                </div>
+            </div>
+
+            <!-- Question 11 -->
+            <div class="question">
+                <p><strong>11. Quel est votre rapport à la technologie ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="numerique_automobile_logistique"> J’aime utiliser des outils numériques ou techniques.</label>
+                    <label><input type="radio" name="q11" value="artisanat_restauration_proprete"> Je préfère les métiers manuels ou pratiques.</label>
+                    <label><input type="radio" name="q11" value="numerique_formation_securite"> Je suis à l’aise avec les logiciels et les nouvelles technologies.</label>
+                    <label><input type="radio" name="q11" value="commerce_accueil_sante"> Je n’ai pas de préférence particulière.</label>
+                </div>
+            </div>
+
+            <!-- Question 12 -->
+            <div class="question">
+                <p><strong>12. Enfin, quel métier vous attire le plus parmi ces propositions ?</strong></p>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="logistique"> Conducteur routier ou cariste.</label>
+                    <label><input type="radio" name="q12" value="commerce"> Vendeur-conseil ou employé commercial.</label>
+                    <label><input type="radio" name="q12" value="sante"> Ambulancier ou aide-soignant.</label>
+                    <label><input type="radio" name="q12" value="artisanat_automobile"> Mécanicien automobile ou électricien.</label>
+                    <label><input type="radio" name="q12" value="securite_animation"> Agent de sécurité ou animateur.</label>
+                    <label><input type="radio" name="q12" value="numerique_environnement"> Technicien informatique ou agent de tri.</label>
+                </div>
+            </div>
+
+            <button type="button" onclick="calculateResults()">Voir mes résultats</button>
+        </form>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function calculateResults() {
+            // Initialisation des scores
+            let scores = {
+                "Logistique et Transport": 0,
+                "Sécurité et Surveillance": 0,
+                "Commerce et Vente": 0,
+                "Accueil et Services": 0,
+                "Santé et Social": 0,
+                "Artisanat et Bâtiment": 0,
+                "Restauration": 0,
+                "Propreté": 0,
+                "Automobile": 0,
+                "Animation": 0,
+                "Numérique": 0,
+                "Environnement": 0,
+                "Formation": 0
+            };
+
+            // Récupération des réponses
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+            const q3 = document.querySelector('input[name="q3"]:checked');
+            const q4 = document.querySelector('input[name="q4"]:checked');
+            const q5 = document.querySelector('input[name="q5"]:checked');
+            const q6 = document.querySelector('input[name="q6"]:checked');
+            const q7 = document.querySelector('input[name="q7"]:checked');
+            const q8 = document.querySelector('input[name="q8"]:checked');
+            const q9 = document.querySelector('input[name="q9"]:checked');
+            const q10 = document.querySelector('input[name="q10"]:checked');
+            const q11 = document.querySelector('input[name="q11"]:checked');
+            const q12 = document.querySelector('input[name="q12"]:checked');
+
+            // Fonction pour ajouter des points
+            function addScores(families) {
+                families.split('_').forEach(family => {
+                    switch(family) {
+                        case "logistique": scores["Logistique et Transport"]++; break;
+                        case "securite": scores["Sécurité et Surveillance"]++; break;
+                        case "commerce": scores["Commerce et Vente"]++; break;
+                        case "accueil": scores["Accueil et Services"]++; break;
+                        case "sante": scores["Santé et Social"]++; break;
+                        case "artisanat": scores["Artisanat et Bâtiment"]++; break;
+                        case "restauration": scores["Restauration"]++; break;
+                        case "proprete": scores["Propreté"]++; break;
+                        case "automobile": scores["Automobile"]++; break;
+                        case "animation": scores["Animation"]++; break;
+                        case "numerique": scores["Numérique"]++; break;
+                        case "environnement": scores["Environnement"]++; break;
+                        case "formation": scores["Formation"]++; break;
+                    }
+                });
+            }
+
+            // Calcul des scores
+            if (q1) addScores(q1.value);
+            if (q2) addScores(q2.value);
+            if (q3) addScores(q3.value);
+            if (q4) addScores(q4.value);
+            if (q5) addScores(q5.value);
+            if (q6) addScores(q6.value);
+            if (q7) addScores(q7.value);
+            if (q8) addScores(q8.value);
+            if (q9) addScores(q9.value);
+            if (q10) addScores(q10.value);
+            if (q11) addScores(q11.value);
+            if (q12) addScores(q12.value);
+
+            // Tri des scores par ordre décroissant
+            let sortedScores = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+            // Affichage des résultats
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = "<h2>Vos résultats :</h2>";
+
+            if (sortedScores[0][1] === 0) {
+                resultsDiv.innerHTML += "<p>Veuillez répondre à toutes les questions pour obtenir vos résultats.</p>";
+            } else {
+                resultsDiv.innerHTML += `
+                    <p><strong>Vos 2 familles de métiers les plus adaptées sont :</strong></p>
+                    <ol>
+                        <li><strong>${sortedScores[0][0]}</strong> (Score : ${sortedScores[0][1]})</li>
+                        <li><strong>${sortedScores[1][0]}</strong> (Score : ${sortedScores[1][1]})</li>
+                    </ol>
+                    <p>Consultez votre professeur pour en savoir plus sur ces métiers !</p>
+                `;
+            }
+
+            resultsDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>
